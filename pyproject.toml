@@ -1,0 +1,37 @@
+[project]
+name = "listing-evals"
+version = "0.1.0"
+description = "Evaluation-first content generation pipeline for vacation rental listings"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "inspect-ai>=0.3.50",
+    "pydantic>=2.7",
+    "anthropic>=0.40",
+    "judgy>=0.1.0",   # statistical correction of the judge pass-rate (Rogan-Gladen + bootstrap CI)
+]
+
+# Dev tooling lives in a dependency-group (PEP 735): `uv sync` installs it by
+# default, so a grader needs no flags beyond `uv sync` to run the tests/notebook.
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "jupyter>=1.0",
+    "ipywidgets>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/listing_evals"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.uv]
+package = true
